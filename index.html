@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tải ứng dụng</title>
+  <meta name="description" content="Download the app on iOS and Android" />
+
+  <!-- ===== CẤU HÌNH — chỉnh sửa tại đây ===== -->
+  <script>
+    const APP_CONFIG = {
+      name: "Breath Space",
+      tagline: "Find your breath",
+      icon: "", // URL icon app (để trống nếu dùng placeholder)
+      appStoreUrl:  "https://apps.apple.com/app/idXXXXXXXXX",   // <-- iOS
+      playStoreUrl: "https://play.google.com/store/apps/details?id=com.yourapp", // <-- Android
+      // Màu chủ đạo (hex)
+      accentColor: "#5E6AD2",
+    };
+  </script>
+  <!-- ========================================= -->
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #5E6AD2;
+      --accent-soft: rgba(94,106,210,0.12);
+      --accent-glow: rgba(94,106,210,0.25);
+      --bg: #0D0D12;
+      --bg2: #13131A;
+      --bg3: #1A1A25;
+      --border: rgba(255,255,255,0.07);
+      --text: #F0F0F5;
+      --text2: rgba(240,240,245,0.55);
+      --text3: rgba(240,240,245,0.3);
+      --ios-bg: #1C1C24;
+      --and-bg: #1C2420;
+      --radius: 20px;
+      --radius-sm: 12px;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: 2rem 1.25rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ---- background mesh ---- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(94,106,210,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 35% at 85% 80%, rgba(94,106,210,0.10) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ---- grid dots ---- */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 2.25rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.03) inset,
+                  0 32px 80px rgba(0,0,0,0.45),
+                  0 0 60px var(--accent-glow);
+    }
+
+    /* ---- app icon ---- */
+    .app-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .app-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .app-icon-placeholder {
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    /* ---- title ---- */
+    .app-name {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .app-tagline {
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.5;
+      margin-bottom: 2rem;
+    }
+
+    /* ---- divider ---- */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 0 2rem;
+    }
+
+    /* ---- buttons ---- */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .store-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .store-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%);
+      border-radius: inherit;
+    }
+
+    .store-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .store-btn:active { transform: scale(0.98); }
+
+    .store-btn.ios { background: var(--ios-bg); }
+    .store-btn.android { background: var(--and-bg); }
+
+    .store-btn.ios:hover   { background: #20202E; box-shadow: 0 8px 28px rgba(94,106,210,0.2); }
+    .store-btn.android:hover { background: #1F2B27; box-shadow: 0 8px 28px rgba(52,168,83,0.2); }
+
+    .btn-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+    }
+
+    .btn-text {
+      text-align: left;
+      flex: 1;
+    }
+
+    .btn-sub {
+      font-size: 11px;
+      color: var(--text3);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      display: block;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+
+    .btn-label {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .btn-arrow {
+      color: var(--text3);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ---- footer ---- */
+    .footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 2rem;
+      font-size: 13px;
+      color: var(--text3);
+      text-align: center;
+    }
+
+    .footer a { color: var(--text2); text-decoration: none; }
+    .footer a:hover { color: var(--text); }
+
+    /* ---- redirect notice ---- */
+    .redirect-notice {
+      background: var(--accent-soft);
+      border: 1px solid rgba(94,106,210,0.25);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 13px;
+      color: rgba(190,195,255,0.85);
+      margin-bottom: 1.75rem;
+      display: none;
+    }
+
+    .redirect-notice.visible { display: flex; align-items: center; gap: 10px; }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(94,106,210,0.3);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---- fade in ---- */
+    .card { animation: fadeUp 0.45s cubic-bezier(.22,.68,0,1.2) both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- responsive ---- */
+    @media (max-width: 400px) {
+      .card { padding: 2rem 1.5rem; }
+      .app-name { font-size: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="mainCard">
+
+    <!-- Icon -->
+    <div class="app-icon-wrap" id="iconWrap">
+      <span class="app-icon-placeholder">📱</span>
+    </div>
+
+    <!-- Name & tagline -->
+    <h1 class="app-name" id="appName">App Name</h1>
+    <p  class="app-tagline" id="appTagline">Tagline</p>
+
+    <div class="divider"></div>
+
+    <!-- Redirect notice (mobile only) -->
+    <div class="redirect-notice" id="redirectNotice">
+      <div class="spinner"></div>
+      <span id="redirectText">Redirecting to the store…</span>
+    </div>
+
+    <!-- Download buttons -->
+    <div class="btn-group" id="btnGroup">
+
+      <!-- iOS -->
+      <a class="store-btn ios" id="iosBtn" href="#" target="_blank" rel="noopener">
+        <!-- Apple logo SVG -->
+        <svg class="btn-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="8" fill="#1A1A2E"/>
+          <path d="M23.47 19.07c-.04-3.14 2.57-4.66 2.68-4.73-1.46-2.14-3.73-2.43-4.54-2.46-1.93-.2-3.77 1.14-4.75 1.14-.98 0-2.49-1.12-4.09-1.09-2.1.03-4.04 1.23-5.12 3.1-2.19 3.8-.56 9.42 1.57 12.5 1.04 1.51 2.28 3.2 3.9 3.14 1.57-.07 2.16-1.01 4.06-1.01 1.89 0 2.43 1.01 4.08.97 1.69-.03 2.75-1.53 3.78-3.05.88-1.28 1.45-2.73 1.45-2.81-.03-.01-2.98-1.15-3.02-4.7z" fill="white"/>
+          <path d="M20.4 10.13c.87-1.05 1.45-2.5 1.29-3.95-1.25.05-2.75.83-3.64 1.88-.8.92-1.5 2.4-1.31 3.82 1.39.11 2.8-.71 3.66-1.75z" fill="white"/>
+        </svg>
+        <span class="btn-text">
+          <span class="btn-sub">Download on the</span>
+          <span class="btn-label">App Store</span>
+        </span>
+        <span class="btn-arrow">›</span>
+      </a>
+
+      <!-- Android -->
+      <a class="store-btn android" id="androidBtn" href="#" target="_blank" rel="noopener">
+        <!-- Play Store logo SVG -->
+        <svg class="btn-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="8" fill="#0F1F1A"/>
+          <path d="M8.5 8.28A1.5 1.5 0 0 0 8 9.4v17.2c0 .56.3 1.04.74 1.3l9.43-9.44L8.5 8.28z" fill="#34A853"/>
+          <path d="M21.63 15.07l2.6-1.5-2.9-5.02-9.26 5.35 3.26 3.26 6.3-2.09z" fill="#FBBC04"/>
+          <path d="M21.63 20.93l-6.3-2.1-3.26 3.27 9.26 5.35 2.9-5.02-2.6-1.5z" fill="#EA4335"/>
+          <path d="M24.23 13.57l-2.6 1.5-.12.07v5.72l.12.07 2.6 1.5c.73-.53 1.22-1.39 1.22-2.43v-3.99c0-1.04-.49-1.9-1.22-2.44z" fill="#4285F4"/>
+        </svg>
+        <span class="btn-text">
+          <span class="btn-sub">Get it on</span>
+          <span class="btn-label">Google Play</span>
+        </span>
+        <span class="btn-arrow">›</span>
+      </a>
+
+    </div>
+  </div>
+
+  <p class="footer">
+    Open on your phone for the best experience &nbsp;·&nbsp;
+    <a href="#" id="privacyLink">Privacy Policy</a>
+  </p>
+
+  <script>
+    (function () {
+      const cfg = APP_CONFIG;
+
+      // Apply config
+      document.getElementById('appName').textContent    = cfg.name;
+      document.getElementById('appTagline').textContent = cfg.tagline;
+      document.getElementById('iosBtn').href     = cfg.appStoreUrl;
+      document.getElementById('androidBtn').href = cfg.playStoreUrl;
+
+      if (cfg.icon) {
+        const wrap = document.getElementById('iconWrap');
+        wrap.innerHTML = `<img src="${cfg.icon}" alt="${cfg.name} icon" />`;
+      }
+
+      if (cfg.accentColor) {
+        document.documentElement.style.setProperty('--accent', cfg.accentColor);
+        const r = parseInt(cfg.accentColor.slice(1,3),16);
+        const g = parseInt(cfg.accentColor.slice(3,5),16);
+        const b = parseInt(cfg.accentColor.slice(5,7),16);
+        document.documentElement.style.setProperty('--accent-soft', `rgba(${r},${g},${b},0.12)`);
+        document.documentElement.style.setProperty('--accent-glow', `rgba(${r},${g},${b},0.25)`);
+      }
+
+      // OS detection
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const isIOS     = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      const isAndroid = /android/i.test(ua);
+
+      if (isIOS) {
+        const notice = document.getElementById('redirectNotice');
+        notice.classList.add('visible');
+        document.getElementById('redirectText').textContent =
+          'Opening App Store…';
+        setTimeout(() => { window.location.href = cfg.appStoreUrl; }, 1200);
+        return;
+      }
+
+      if (isAndroid) {
+        const notice = document.getElementById('redirectNotice');
+        notice.classList.add('visible');
+        document.getElementById('redirectText').textContent =
+          'Opening Google Play…';
+        setTimeout(() => { window.location.href = cfg.playStoreUrl; }, 1200);
+        return;
+      }
+
+      // PC — highlight relevant button via hover hint only; nothing extra needed
+    })();
+  </script>
+</body>
+</html>
